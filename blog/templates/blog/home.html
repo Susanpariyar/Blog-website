@@ -1,0 +1,546 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}
+Home
+{% endblock %}
+
+{% block content %}
+    <style>
+        body{
+            background: #f4f6f9;
+            font-family: Arial, sans-serif;
+        }
+
+        /* NAVBAR */
+        .navbar{
+            padding: 15px 25px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .navbar-brand{
+            font-size: 28px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        /* SEARCH BAR */
+        .search-input{
+            border-radius: 10px;
+            padding: 12px;
+            border: none;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        /* BLOG CARD */
+        .card{
+            border: none;
+            border-radius: 18px;
+            overflow: hidden;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            background: white;
+        }
+
+        .card:hover{
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        /* IMAGE */
+        .post-image{
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        /* TITLE */
+        .card-title{
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #222;
+        }
+
+        /* AUTHOR TEXT */
+        .text-muted{
+            font-size: 14px;
+        }
+
+        /* CONTENT */
+        .card p{
+            color: #444;
+            line-height: 1.7;
+        }
+
+        /* BUTTONS */
+        .btn-primary{
+            border-radius: 10px;
+            padding: 10px 18px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .btn-primary:hover{
+            transform: scale(1.05);
+        }
+
+        .btn-warning,
+        .btn-danger,
+        .btn-success,
+        .btn-info{
+            border-radius: 8px;
+            padding: 8px 15px;
+        }
+
+        /* PAGE TITLE */
+        h2{
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        /* SIDEBAR */
+        .sidebar-box{
+            background: white;
+            padding: 20px;
+            border-radius: 16px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            margin-bottom: 20px;
+        }
+
+        .sidebar-box h4{
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .recent-post-item{
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .recent-post-item:last-child{
+            border-bottom: none;
+        }
+
+        .recent-post-item a{
+            text-decoration: none;
+            color: #222;
+            font-weight: 600;
+        }
+
+        .recent-post-item a:hover{
+            color: #0d6efd;
+        }
+
+        .recent-date{
+            font-size: 13px;
+            color: gray;
+        }
+
+        .recent-post-flex{
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .recent-thumb{
+            width: 70px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 10px;
+            flex-shrink: 0;
+        }
+
+        .recent-post-content a{
+            text-decoration: none;
+            color: #222;
+            font-weight: 600;
+            display: block;
+            line-height: 1.4;
+        }
+
+        .recent-post-content a:hover{
+            color: #0d6efd;
+        }
+
+        .recent-post-content .recent-date{
+            font-size: 13px;
+            color: gray;
+            margin-top: 4px;
+        }
+
+        .featured-post{
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            margin-bottom: 35px;
+        }
+
+        .featured-post img{
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+
+        .featured-content{
+            padding: 25px;
+        }
+
+        .featured-label{
+            display: inline-block;
+            background: #dc3545;
+            color: white;
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .featured-title{
+            font-size: 34px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #222;
+        }
+
+        .featured-meta{
+            color: gray;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .featured-text{
+            font-size: 17px;
+            color: #444;
+            line-height: 1.8;
+        }
+
+        /* Scrollable Recent Posts */
+        .recent-posts-scroll{
+
+            max-height:420px;
+            overflow-y:auto;
+            padding-right:8px;
+
+        }
+
+        /* Scrollbar */
+
+        .recent-posts-scroll::-webkit-scrollbar{
+
+            width:6px;
+
+        }
+
+        .recent-posts-scroll::-webkit-scrollbar-track{
+
+            background:#f1f1f1;
+            border-radius:10px;
+
+        }
+
+        .recent-posts-scroll::-webkit-scrollbar-thumb{
+
+            background:#c7c7c7;
+            border-radius:10px;
+
+        }
+
+        .recent-posts-scroll::-webkit-scrollbar-thumb:hover{
+
+            background:#999;
+
+        }
+
+
+
+        /*  POPULAR POSTS SCROLL */
+        .popular-posts-scroll{
+
+            height:380px;
+            overflow-y:auto;
+            overflow-x:hidden;
+            padding-right:5px;
+
+        }
+
+        /* Scrollbar */
+
+        .popular-posts-scroll::-webkit-scrollbar{
+
+            width:6px;
+
+        }
+
+        .popular-posts-scroll::-webkit-scrollbar-track{
+
+            background:#f1f1f1;
+            border-radius:10px;
+
+        }
+
+        .popular-posts-scroll::-webkit-scrollbar-thumb{
+
+            background:#c8c8c8;
+            border-radius:10px;
+
+        }
+
+        .popular-posts-scroll::-webkit-scrollbar-thumb:hover{
+
+            background:#999;
+
+        }
+
+        
+
+    </style>
+</head>
+
+<body>
+
+<!-- CONTENT -->
+<div class="container mt-4">
+
+    <div class="row">
+
+        <!-- LEFT: BLOG POSTS -->
+        <div class="col-lg-8">
+
+            {% if featured_post %}
+            <div class="featured-post">
+                
+                {% if featured_post.image %}
+                    <img src="{{ featured_post.image.url }}">
+                {% endif %}
+
+                <div class="featured-content">
+                    <div class="featured-label">Featured Post</div>
+
+                    <span class="badge bg-primary mb-2">{{ featured_post.category }}</span>
+
+                    <h2 class="featured-title">{{ featured_post.title }}</h2>
+
+                    <div class="featured-meta">
+                        By Admin | {{ featured_post.created_at|date:"M d, Y" }}
+                    </div>
+
+                    <div class="d-flex gap-3 mb-3 text-muted small">
+                        <span>❤️ {{ featured_post.likes.count }} Likes</span>
+                        <span>💬 {{ featured_post.comments.count }} Comments</span>
+                    </div>
+
+                    <p class="featured-text">
+                        {{ featured_post.content|truncatewords:40 }}
+                    </p>
+
+                    <a href="{% url 'post_detail' featured_post.pk %}" class="btn btn-dark mt-2">
+                        Read Featured Post
+                    </a>
+                </div>
+            </div>
+            {% endif %}
+
+
+
+
+
+            <h2 class="mb-4">All Blog Posts</h2>
+
+            <form method="GET" action="{% url 'search_posts' %}" class="mb-4">
+                <div class="input-group">
+                    <input type="text" name="q" class="form-control" placeholder="Search posts by title, content, or category...">
+                    <button class="btn btn-primary" type="submit">Search</button>
+                </div>
+            </form>
+
+            {% for post in posts %}
+                <div class="card mb-4">
+                    <div class="card-body">
+
+                        {% if post.image %}
+                            <img src="{{ post.image.url }}" class="post-image mb-3">
+                        {% endif %}
+
+                        <h3 class="card-title">{{ post.title }}</h3>
+
+                        <p class="text-muted mb-2">
+                            By Admin | {{ post.created_at|date:"M d, Y" }}
+                        </p>
+
+                        <a href="{% url 'category_posts' post.category %}" class="text-decoration-none">
+                            <span class="badge bg-primary">{{ post.category }}</span>
+                        </a>
+
+                        <div class="d-flex gap-3 mb-3 text-muted small">
+                            <span>❤️ {{ post.likes.count }} Likes</span>
+                            <span>💬 {{ post.comments.count }} Comments</span>
+                        </div>
+
+                        <p>
+                            {{ post.content|truncatewords:30 }}
+                        </p>
+
+                        <a class="btn btn-primary" href="{% url 'post_detail' post.pk %}">
+                            Read More
+                        </a>
+
+                    </div>
+                </div>
+            {% empty %}
+                <p>No posts available.</p>
+            {% endfor %}
+
+
+
+            {% if posts.has_other_pages %}
+                <nav class="mt-4">
+                    <ul class="pagination justify-content-center">
+
+                        {% if posts.has_previous %}
+                            <li class="page-item">
+                                <a class="page-link" href="?page={{ posts.previous_page_number }}">Previous</a>
+                            </li>
+                        {% endif %}
+
+                        {% for num in posts.paginator.page_range %}
+                            {% if posts.number == num %}
+                                <li class="page-item active">
+                                    <span class="page-link">{{ num }}</span>
+                                </li>
+                            {% else %}
+                                <li class="page-item">
+                                    <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+                                </li>
+                            {% endif %}
+                        {% endfor %}
+
+                        {% if posts.has_next %}
+                            <li class="page-item">
+                                <a class="page-link" href="?page={{ posts.next_page_number }}">Next</a>
+                            </li>
+                        {% endif %}
+
+                    </ul>
+                </nav>
+            {% endif %}
+
+        </div>
+
+        <!-- RIGHT: SIDEBAR -->
+        <div class="col-lg-4">
+
+            <div class="sidebar-box">
+
+                <h4>Recent Posts</h4>
+
+                <div class="recent-posts-scroll">
+
+                    {% for recent in recent_posts %}
+
+                        <div class="recent-post-item">
+
+                            <div class="recent-post-flex">
+
+                                {% if recent.image %}
+                                    <img src="{{ recent.image.url }}"
+                                        class="recent-thumb">
+                                {% else %}
+                                    <img src="https://via.placeholder.com/70x60?text=No+Image"
+                                        class="recent-thumb">
+                                {% endif %}
+
+                                <div class="recent-post-content">
+
+                                    <a href="{% url 'post_detail' recent.pk %}">
+                                        {{ recent.title }}
+                                    </a>
+
+                                    <div class="recent-date">
+                                        {{ recent.created_at|date:"M d, Y" }}
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    {% empty %}
+
+                        <p>No recent posts yet.</p>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+
+            <div class="sidebar-box">
+
+                <h4>Popular Posts</h4>
+
+                <div class="popular-posts-scroll">
+
+                    {% for popular in popular_posts %}
+
+                        <div class="recent-post-item">
+
+                            <div class="recent-post-flex">
+
+                                {% if popular.image %}
+                                    <img src="{{ popular.image.url }}"
+                                        class="recent-thumb">
+                                {% else %}
+                                    <img src="https://via.placeholder.com/70x60?text=No+Image"
+                                        class="recent-thumb">
+                                {% endif %}
+
+                                <div class="recent-post-content">
+
+                                    <a href="{% url 'post_detail' popular.pk %}">
+                                        {{ popular.title }}
+                                    </a>
+
+                                    <div class="recent-date">
+                                        ❤️ {{ popular.likes.count }} Likes
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    {% empty %}
+
+                        <p>No popular posts yet.</p>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+
+
+
+            <div class="sidebar-box">
+                <h4>About This Blog</h4>
+                <p>
+                    Welcome to BlogSite — a space for sharing thoughts, music stories,
+                    guitar experiences, creativity, and ideas. Explore posts, leave comments,
+                    and enjoy reading.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

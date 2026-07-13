@@ -1,0 +1,81 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}
+Edit Profile
+{% endblock %}
+
+{% block content %}
+    <style>
+        body{
+            background: #f4f6f9;
+            font-family: Arial, sans-serif;
+        }
+
+        .profile-box{
+            max-width: 700px;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        }
+
+        h2{
+            text-align: center;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        .form-control{
+            border-radius: 10px;
+            padding: 12px;
+        }
+
+        textarea{
+            min-height: 150px;
+        }
+
+        .preview-img{
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin-top: 12px;
+            border: 3px solid #ddd;
+        }
+
+        .btn-save{
+            border-radius: 10px;
+            padding: 10px 18px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+<div class="profile-box">
+    <h2>Edit Profile</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div class="mb-3">
+            <label class="form-label">Bio / About Me</label>
+            <textarea name="bio" class="form-control" placeholder="Write something about yourself...">{{ profile.bio }}</textarea>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Profile Image</label>
+            <input type="file" name="image" class="form-control">
+
+            {% if profile.image %}
+                <img src="{{ profile.image.url }}" class="preview-img">
+            {% endif %}
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-save">Save Changes</button>
+        <a href="{% url 'profile' request.user.username %}" class="btn btn-secondary btn-save">Cancel</a>
+    </form>
+</div>
+
+{% endblock %}

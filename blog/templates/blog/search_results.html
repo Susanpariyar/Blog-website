@@ -1,0 +1,286 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}
+Search Results
+{% endblock %}
+
+{% block content %}
+
+<style>
+    .page-wrapper{
+        max-width:1200px;
+        margin:40px auto;
+        display:grid;
+        grid-template-columns:2fr 1fr;
+        gap:30px;
+    }
+
+    .main-content{
+        background:white;
+        padding:25px;
+        border-radius:18px;
+        box-shadow:0 10px 25px rgba(0,0,0,.08);
+    }
+
+    .sidebar{
+        background:white;
+        padding:20px;
+        border-radius:18px;
+        box-shadow:0 10px 25px rgba(0,0,0,.08);
+        height:fit-content;
+    }
+
+    .search-box{
+        margin-bottom:30px;
+    }
+
+    .post-card{
+        background:#f8f9fa;
+        padding:20px;
+        border-radius:15px;
+        margin-bottom:25px;
+        transition:.3s;
+    }
+
+    .post-card:hover{
+        transform:translateY(-4px);
+    }
+
+    .post-image{
+        width:100%;
+        max-height:260px;
+        object-fit:cover;
+        border-radius:12px;
+        margin-bottom:15px;
+    }
+
+    .post-title{
+        font-size:24px;
+        font-weight:bold;
+        margin-bottom:8px;
+    }
+
+    .post-meta{
+        color:gray;
+        font-size:14px;
+        margin-bottom:10px;
+    }
+
+    .recent-item{
+        display:flex;
+        gap:12px;
+        align-items:center;
+        margin-bottom:15px;
+    }
+
+    .recent-thumb{
+        width:60px;
+        height:60px;
+        object-fit:cover;
+        border-radius:10px;
+    }
+
+    .recent-title{
+        font-size:14px;
+        font-weight:600;
+        color:#333;
+        text-decoration:none;
+    }
+
+    .recent-title:hover{
+        color:#0d6efd;
+    }
+
+    @media(max-width:900px){
+        .page-wrapper{
+            grid-template-columns:1fr;
+        }
+    }
+</style>
+
+<div class="page-wrapper">
+
+    <div class="main-content">
+
+        <div class="search-box">
+
+            <form method="GET" action="{% url 'search_posts' %}">
+
+                <div class="input-group">
+
+                    <input
+                        type="text"
+                        name="q"
+                        class="form-control"
+                        placeholder="Search posts..."
+                        value="{{ query }}">
+
+                    <button class="btn btn-primary">
+                        🔍 Search
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+        <h2 class="mb-4">
+
+            {% if query %}
+                🔍 Search Results for "{{ query }}"
+            {% else %}
+                🔍 Search Posts
+            {% endif %}
+
+        </h2>
+
+        {% for post in posts %}
+
+            <div class="post-card">
+
+                {% if post.image %}
+                    <img src="{{ post.image.url }}" class="post-image">
+                {% endif %}
+
+                <span class="badge bg-primary mb-2">
+                    {{ post.category }}
+                </span>
+
+                <div class="post-title">
+                    {{ post.title }}
+                </div>
+
+                <div class="post-meta">
+                    By Admin • {{ post.created_at|date:"M d, Y" }}
+                </div>
+
+                <div class="d-flex gap-3 mb-3 text-muted small">
+                    <span>❤️ {{ post.likes.count }} Likes</span>
+                    <span>💬 {{ post.comments.count }} Comments</span>
+                </div>
+
+                <p>
+                    {{ post.content|truncatewords:35 }}
+                </p>
+
+                <a href="{% url 'post_detail' post.pk %}"
+                   class="btn btn-primary">
+                    Read More
+                </a>
+
+            </div>
+
+        {% empty %}
+
+            <div class="alert alert-warning text-center">
+
+                <h5>No Results Found</h5>
+
+                <p class="mb-0">
+                    We couldn't find any blog posts matching
+                    "<strong>{{ query }}</strong>".
+                </p>
+
+            </div>
+
+        {% endfor %}
+
+        {% if posts.has_other_pages %}
+
+            <nav class="mt-4">
+
+                <ul class="pagination justify-content-center">
+
+                    {% if posts.has_previous %}
+                        <li class="page-item">
+                            <a class="page-link"
+                               href="?q={{ query }}&page={{ posts.previous_page_number }}">
+                                Previous
+                            </a>
+                        </li>
+                    {% endif %}
+
+                    {% for num in posts.paginator.page_range %}
+
+                        {% if posts.number == num %}
+
+                            <li class="page-item active">
+                                <span class="page-link">
+                                    {{ num }}
+                                </span>
+                            </li>
+
+                        {% else %}
+
+                            <li class="page-item">
+                                <a class="page-link"
+                                   href="?q={{ query }}&page={{ num }}">
+                                    {{ num }}
+                                </a>
+                            </li>
+
+                        {% endif %}
+
+                    {% endfor %}
+
+                    {% if posts.has_next %}
+                        <li class="page-item">
+                            <a class="page-link"
+                               href="?q={{ query }}&page={{ posts.next_page_number }}">
+                                Next
+                            </a>
+                        </li>
+                    {% endif %}
+
+                </ul>
+
+            </nav>
+
+        {% endif %}
+
+    </div>
+
+    <div class="sidebar">
+
+        <h4 class="mb-3">
+            📰 Recent Posts
+        </h4>
+
+        {% for recent in recent_posts %}
+
+            <div class="recent-item">
+
+                {% if recent.image %}
+                    <img src="{{ recent.image.url }}"
+                         class="recent-thumb">
+                {% endif %}
+
+                <div>
+
+                    <a href="{% url 'post_detail' recent.pk %}"
+                       class="recent-title">
+
+                        {{ recent.title }}
+
+                    </a>
+
+                    <div class="text-muted small">
+                        {{ recent.created_at|date:"M d, Y" }}
+                    </div>
+
+                </div>
+
+            </div>
+
+        {% empty %}
+
+            <p>No recent posts.</p>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

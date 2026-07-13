@@ -1,0 +1,103 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}
+Edit Post
+{% endblock %}
+
+{% block content %}
+
+    <style>
+        body{
+            background: #f4f6f9;
+            font-family: Arial, sans-serif;
+        }
+
+        .form-box{
+            max-width: 700px;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        }
+
+        h2{
+            font-weight: bold;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .form-control,
+        .form-select{
+            border-radius: 10px;
+            padding: 12px;
+        }
+
+        textarea{
+            min-height: 180px;
+        }
+
+        .btn-submit{
+            border-radius: 10px;
+            padding: 10px 18px;
+            font-weight: 600;
+        }
+
+        .preview-img{
+            width: 150px;
+            border-radius: 12px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-box">
+    <h2>Edit Post</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div class="mb-3">
+            <label class="form-label">Post Title</label>
+            <input type="text" name="title" class="form-control" value="{{ post.title }}" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Category</label>
+            <select name="category" class="form-select" required>
+                <option value="Music" {% if post.category == 'Music' %}selected{% endif %}>Music</option>
+                <option value="Guitar" {% if post.category == 'Guitar' %}selected{% endif %}>Guitar</option>
+                <option value="Singing" {% if post.category == 'Singing' %}selected{% endif %}>Singing</option>
+                <option value="Piano" {% if post.category == 'Piano' %}selected{% endif %}>Piano</option>
+                <option value="Music Theory" {% if post.category == 'Music Theory' %}selected{% endif %}>Music Theory</option>
+                <option value="Songwriting" {% if post.category == 'Songwriting' %}selected{% endif %}>Songwriting</option>
+                <option value="Music Production" {% if post.category == 'Music Production' %}selected{% endif %}>Music Production</option>
+                <option value="Recording" {% if post.category == 'Recording' %}selected{% endif %}>Recording</option>
+                <option value="Live Performance" {% if post.category == 'Live Performance' %}selected{% endif %}>Live Performance</option>
+                <option value="Tutorial" {% if post.category == 'Tutorial' %}selected{% endif %}>Tutorial</option>
+                <option value="Singers" {% if post.category == 'Singers' %}selected{% endif %}>Singers</option>
+            </select>
+            
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Content</label>
+            <textarea name="content" class="form-control" required>{{ post.content }}</textarea>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Change Image</label>
+            <input type="file" name="image" class="form-control">
+
+            {% if post.image %}
+                <img src="{{ post.image.url }}" class="preview-img">
+            {% endif %}
+        </div>
+
+        <button type="submit" class="btn btn-warning btn-submit">Update Post</button>
+        <a href="{% url 'post_detail' post.pk %}" class="btn btn-secondary btn-submit">Cancel</a>
+    </form>
+</div>
+
+{% endblock %}

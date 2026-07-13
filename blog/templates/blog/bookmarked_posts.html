@@ -1,0 +1,89 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}
+My Bookmarks
+{% endblock %}
+
+{% block content %}
+
+    <style>
+        body{
+            background:#f4f6f9;
+            font-family:Arial;
+        }
+
+        .container{
+            max-width:900px;
+            margin:40px auto;
+        }
+
+        .card{
+            margin-bottom:20px;
+            border:none;
+            border-radius:15px;
+            box-shadow:0 8px 20px rgba(0,0,0,.08);
+        }
+
+        .card img{
+            height:220px;
+            object-fit:cover;
+        }
+
+        .btn-home{
+            margin-bottom:20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <a href="{% url 'home' %}" class="btn btn-secondary btn-home">
+        ← Home
+    </a>
+
+    <h2 class="mb-4">⭐ My Bookmarked Posts</h2>
+
+    {% for bookmark in bookmarks %}
+
+        <div class="card">
+
+            {% if bookmark.post.image %}
+                <img src="{{ bookmark.post.image.url }}" class="card-img-top">
+            {% endif %}
+
+            <div class="card-body">
+
+                <span class="badge bg-primary">
+                    {{ bookmark.post.category }}
+                </span>
+
+                <h4 class="mt-2">
+                    {{ bookmark.post.title }}
+                </h4>
+
+                <p>
+                    {{ bookmark.post.content|truncatewords:25 }}
+                </p>
+
+                <a href="{% url 'post_detail' bookmark.post.pk %}"
+                   class="btn btn-primary">
+                    Read More
+                </a>
+
+            </div>
+
+        </div>
+
+    {% empty %}
+
+        <div class="alert alert-info">
+            You haven't bookmarked any posts yet.
+        </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Music Blog{% endblock %}</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        body{
+            background:#f8f9fb;
+            font-family:'Poppins',sans-serif;
+        }
+
+        /* ==========================
+              NAVBAR
+        ========================== */
+
+        .navbar{
+
+            background:#ffffff;
+            padding:16px 0;
+            box-shadow:0 4px 20px rgba(0,0,0,.06);
+            border-bottom:1px solid #ececec;
+            position:sticky;
+            top:0;
+            z-index:999;
+
+        }
+
+        .navbar-brand{
+
+            font-size:28px;
+            font-weight:700;
+            color:#0d6efd !important;
+            letter-spacing:.5px;
+
+        }
+
+        .navbar-brand:hover{
+
+            color:#0b5ed7 !important;
+
+        }
+
+        .navbar-nav{
+
+            gap:8px;
+            align-items:center;
+
+        }
+
+        .nav-link{
+
+            color:#555 !important;
+            font-weight:500;
+            position:relative;
+            transition:.3s;
+            padding:8px 12px !important;
+
+        }
+
+        .nav-link::after{
+
+            content:"";
+            position:absolute;
+            bottom:3px;
+            left:12px;
+            width:0;
+            height:2px;
+            background:#0d6efd;
+            transition:.3s;
+
+        }
+
+        .nav-link:hover{
+
+            color:#0d6efd !important;
+
+        }
+
+        .nav-link:hover::after{
+
+            width:calc(100% - 24px);
+
+        }
+
+        /* Login Button */
+
+        .btn-login{
+
+            background:#0d6efd;
+            color:white !important;
+            padding:9px 18px !important;
+            border-radius:30px;
+            transition:.3s;
+
+        }
+
+        .btn-login:hover{
+
+            background:#0b5ed7 !important;
+            color:white !important;
+
+        }
+
+        .btn-login::after{
+
+            display:none;
+
+        }
+
+        /* Logout Button */
+
+        .btn-logout{
+
+            background:#dc3545;
+            color:white;
+            border:none;
+            padding:9px 18px;
+            border-radius:30px;
+            font-weight:500;
+            transition:.3s;
+
+        }
+
+        .btn-logout:hover{
+
+            background:#bb2d3b;
+
+        }
+
+        /* New Post */
+
+        .btn-new{
+
+            background:#198754;
+            color:white !important;
+            border-radius:30px;
+            padding:9px 18px !important;
+
+        }
+
+        .btn-new:hover{
+
+            background:#157347 !important;
+
+        }
+
+        .btn-new::after{
+
+            display:none;
+
+        }
+
+        /* CONTENT */
+
+        .content{
+
+            padding:40px 0;
+
+        }
+
+        .alert{
+
+            border-radius:12px;
+
+        }
+
+        /* MOBILE */
+
+        @media(max-width:991px){
+
+            .navbar-nav{
+
+                margin-top:15px;
+
+            }
+
+            .nav-link{
+
+                padding:10px !important;
+
+            }
+
+            .btn-login,
+            .btn-new{
+
+                display:inline-block;
+                margin-top:8px;
+
+            }
+
+            .btn-logout{
+
+                margin-top:8px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar navbar-expand-lg">
+
+    <div class="container">
+
+        <a class="navbar-brand" href="{% url 'home' %}">
+            Music Blog
+        </a>
+
+        <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarNav">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+
+            <ul class="navbar-nav ms-auto">
+
+                <!-- Home -->
+                <li class="nav-item">
+                    <a class="nav-link"
+                       href="{% url 'home' %}">
+                        Home
+                    </a>
+                </li>
+
+                <!-- Categories -->
+                <li class="nav-item">
+                    <a class="nav-link"
+                       href="{% url 'categories' %}">
+                        Categories
+                    </a>
+                </li>
+
+                {% if user.is_authenticated %}
+
+                    <!-- Bookmarks -->
+                    <li class="nav-item">
+                        <a class="nav-link"
+                           href="{% url 'bookmarked_posts' %}">
+                            Bookmarks
+                        </a>
+                    </li>
+
+                    <!-- Add Post (Admin Only) -->
+                    {% if user.is_staff %}
+                        <li class="nav-item">
+                            <a class="nav-link btn-new"
+                               href="{% url 'create_post' %}">
+                                Add Post
+                            </a>
+                        </li>
+                    {% endif %}
+
+                {% endif %}
+
+                <!-- About -->
+                <li class="nav-item">
+                    <a class="nav-link"
+                       href="{% url 'about' %}">
+                        About
+                    </a>
+                </li>
+
+                <!-- Contact -->
+                <li class="nav-item">
+                    <a class="nav-link"
+                       href="{% url 'contact' %}">
+                        Contact
+                    </a>
+                </li>
+
+                {% if user.is_authenticated %}
+
+                    <!-- Profile -->
+                    <li class="nav-item">
+                        <a class="nav-link"
+                           href="{% url 'profile' user.username %}">
+                            Profile
+                        </a>
+                    </li>
+
+                    <!-- Logout -->
+                    <li class="nav-item">
+
+                        <form method="POST"
+                              action="{% url 'logout' %}">
+
+                            {% csrf_token %}
+
+                            <button
+                                type="submit"
+                                class="btn-logout">
+
+                                Logout
+
+                            </button>
+
+                        </form>
+
+                    </li>
+
+                {% else %}
+
+                    <!-- Login -->
+                    <li class="nav-item">
+                        <a class="nav-link btn-login"
+                           href="{% url 'login' %}">
+                            Login
+                        </a>
+                    </li>
+
+                {% endif %}
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</nav>
+
+<!-- ================= CONTENT ================= -->
+
+<div class="container content">
+
+    {% if messages %}
+
+        {% for message in messages %}
+
+            <div class="alert alert-{{ message.tags }}">
+                {{ message }}
+            </div>
+
+        {% endfor %}
+
+    {% endif %}
+
+    {% block content %}
+    {% endblock %}
+
+</div>
+
+<!-- Bootstrap -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | Music Blog</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family:'Poppins',sans-serif;
+            background:#f6f8fc;
+            min-height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            padding:30px;
+        }
+
+        .register-card{
+
+            width:100%;
+            max-width:500px;
+            background:#ffffff;
+            padding:40px;
+            border-radius:20px;
+            box-shadow:0 15px 40px rgba(0,0,0,.08);
+
+        }
+
+        .register-title{
+
+            text-align:center;
+            font-size:32px;
+            font-weight:700;
+            color:#222;
+            margin-bottom:8px;
+
+        }
+
+        .register-subtitle{
+
+            text-align:center;
+            color:#777;
+            margin-bottom:30px;
+
+        }
+
+        form p{
+
+            margin-bottom:18px;
+
+        }
+
+        form label{
+
+            display:block;
+            font-weight:600;
+            margin-bottom:8px;
+            color:#444;
+
+        }
+
+        form input{
+
+            width:100%;
+            padding:12px 15px;
+            border:1px solid #d8dce3;
+            border-radius:12px;
+            font-size:15px;
+            transition:.3s;
+            outline:none;
+
+        }
+
+        form input:focus{
+
+            border-color:#198754;
+            box-shadow:0 0 0 4px rgba(25,135,84,.15);
+
+        }
+
+        .register-btn{
+
+            width:100%;
+            padding:13px;
+            margin-top:10px;
+            border:none;
+            border-radius:12px;
+            background:#198754;
+            color:white;
+            font-size:16px;
+            font-weight:600;
+            transition:.3s;
+
+        }
+
+        .register-btn:hover{
+
+            background:#157347;
+            transform:translateY(-2px);
+
+        }
+
+        .login-box{
+
+            margin-top:30px;
+            text-align:center;
+            border-top:1px solid #ececec;
+            padding-top:20px;
+
+        }
+
+        .login-box p{
+
+            color:#666;
+            margin-bottom:12px;
+
+        }
+
+        .login-btn{
+
+            display:inline-block;
+            text-decoration:none;
+            padding:10px 24px;
+            border:2px solid #0d6efd;
+            color:#0d6efd;
+            border-radius:30px;
+            font-weight:600;
+            transition:.3s;
+
+        }
+
+        .login-btn:hover{
+
+            background:#0d6efd;
+            color:white;
+
+        }
+
+        .home-link{
+
+            display:block;
+            text-align:center;
+            margin-top:25px;
+            text-decoration:none;
+            color:#666;
+            font-size:14px;
+
+        }
+
+        .home-link:hover{
+
+            color:#0d6efd;
+
+        }
+
+        .helptext{
+
+            display:block;
+            margin-top:5px;
+            font-size:13px;
+            color:#777;
+
+        }
+
+        .errorlist{
+
+            list-style:none;
+            padding:0;
+            margin-bottom:10px;
+            color:#dc3545;
+            font-size:14px;
+
+        }
+
+        @media(max-width:576px){
+
+            .register-card{
+
+                padding:30px 25px;
+
+            }
+
+            .register-title{
+
+                font-size:28px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="register-card">
+
+        <h2 class="register-title">
+            Create Account
+        </h2>
+
+        <p class="register-subtitle">
+            Join Music Blog and start exploring amazing articles.
+        </p>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit" class="register-btn">
+                Create Account
+            </button>
+
+        </form>
+
+        <div class="login-box">
+
+            <p>
+                Already have an account?
+            </p>
+
+            <a href="{% url 'login' %}" class="login-btn">
+                Login
+            </a>
+
+        </div>
+
+        <a href="{% url 'home' %}" class="home-link">
+            ← Back to Home
+        </a>
+
+    </div>
+
+</body>
+</html>

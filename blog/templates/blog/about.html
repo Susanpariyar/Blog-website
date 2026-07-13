@@ -1,0 +1,84 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}
+Create New Post
+{% endblock %}
+About Music Blog
+{% block content %}
+    <style>
+        body{
+            background:#f4f6f9;
+            font-family:Arial, sans-serif;
+        }
+
+        .about-box{
+            max-width:900px;
+            margin:60px auto;
+            background:white;
+            padding:40px;
+            border-radius:18px;
+            box-shadow:0 10px 25px rgba(0,0,0,.08);
+        }
+
+        h1{
+            font-weight:bold;
+            margin-bottom:20px;
+        }
+
+        h3{
+            margin-top:35px;
+        }
+
+        p{
+            line-height:1.8;
+            color:#555;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="about-box">
+
+    <a href="{% url 'home' %}" class="btn btn-secondary mb-4">
+        ← Home
+    </a>
+
+    <h1>About Our Music Blog</h1>
+
+    <p>
+        Welcome to our Music Blog, a place created for everyone who enjoys music,
+        guitars, and learning. Our goal is to share informative, inspiring, and
+        easy-to-understand articles for musicians of all skill levels.
+    </p>
+
+    <h3>Our Mission</h3>
+
+    <p>
+        We believe music has the power to inspire, educate, and improve well-being.
+        Through our articles, we aim to help readers learn new guitar techniques,
+        understand music theory, discover the history of music, and explore how
+        music positively impacts everyday life.
+    </p>
+
+    <h3>What You'll Find</h3>
+
+    <ul>
+        <li>🎸 Guitar tutorials and beginner guides</li>
+        <li>🎵 Music theory made simple</li>
+        <li>🧠 Music and mental health articles</li>
+        <li>📖 History of music and famous instruments</li>
+        <li>⭐ Tips for practicing and improving as a musician</li>
+    </ul>
+
+    <h3>Thank You</h3>
+
+    <p>
+        Thank you for visiting our blog. We hope our content helps you grow as a
+        musician and inspires your musical journey.
+    </p>
+
+</div>
+
+{% endblock %}
